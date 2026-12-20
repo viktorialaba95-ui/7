@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тренажер НМТ • Тема 7 • Українські землі у першій половині XVII ст. • @hist.viktoria</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #F6F4EC;
+      --bg-card: #FFFFFF;
+      --ink-main: #212D26;
+      --ink-muted: #6C736E;
+      --emerald-deep: #243C2E;
+      --emerald-mid: #4B6355;
+      --amber-gold: #C9983E;
+      --amber-soft: #F6EBD4;
+      --crimson-err: #7D3B43;
+      --border-warm: #E7E3D7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(201, 152, 62, 0.14) 0, transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(125, 59, 67, 0.09) 0, transparent 30%),
+        radial-gradient(circle at 50% 95%, rgba(36, 60, 46, 0.09) 0, transparent 35%);
+      background-attachment: fixed;
+      color: var(--ink-main);
+      margin: 0;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+      letter-spacing: -0.015em;
+    }
+
+    /* 3D перевертання флеш-карток */
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.5rem;
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+
+    #back-menu-btn[hidden] {
+      display: none;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      flex: none;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-warm);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--amber-gold);
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .mode-card {
+      position: relative;
+      background: #FAF9F4;
+      border: 1.5px solid #E7E3D7;
+      border-radius: 22px;
+      box-shadow: 0 4px 20px -4px rgba(36, 60, 46, 0.07);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-3px);
+      border-color: #C9983E;
+      box-shadow: 0 12px 26px -6px rgba(36, 60, 46, 0.14);
+    }
+
+    .bg-white, .choice-btn {
+      background-color: #FAF9F4;
+    }
+
+    .hero {
+      background: #FAF9F4;
+      border: 1.5px solid #E7E3D7;
+      border-radius: 22px;
+      padding: clamp(18px, 3vw, 28px);
+      position: relative;
+    }
+
+    .choice-btn, .mon-choice-btn {
+      align-items: center;
+      border-width: 1.5px;
+    }
+
+    .choice-btn:not(:disabled):hover,
+    .mon-choice-btn:not(:disabled):hover {
+      transform: translateX(3px);
+    }
+
+    .module-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--tint);
+      color: var(--accent);
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    [role="button"]:focus-visible {
+      outline: 3px solid var(--amber-gold);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #EFECE2;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #CFCABB;
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B4A690;
+    }
+  </style>
+</head>
+<body class="text-[#212D26] selection:bg-[#C9983E]/25 relative">
+
+  <!-- Сповіщення -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Модальне вікно підтвердження скидання XP -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-white border border-[#E7E3D7] rounded-[22px] max-w-md w-full p-6 shadow-2xl animate-fade-up">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="w-10 h-10 rounded-xl bg-red-50 text-[#7D3B43] flex items-center justify-center text-xl font-bold">↺</span>
+        <h3 class="text-lg font-extrabold text-[#212D26]">Скинути прогрес та XP?</h3>
+      </div>
+      <p class="text-sm text-[#6C736E] leading-relaxed mb-6">
+        Усі накопичені бали досвіду (XP), ранг, комбо-серія, статус модулів та вивчені флеш-картки для Теми 7 будуть обнулені.
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button id="cancel-reset-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-[#6C736E] bg-[#F6F4EC] hover:bg-[#EFECE2] border border-[#E7E3D7] transition cursor-pointer">
+          Скасувати
+        </button>
+        <button id="confirm-reset-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#7D3B43] hover:opacity-95 transition shadow-xs cursor-pointer">
+          Так, скинути прогрес
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальне вікно збільшення візуальної пам'ятки -->
+  <div id="zoom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-6" role="dialog" aria-modal="true">
+    <div class="bg-white border border-[#E7E3D7] rounded-[22px] max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl animate-fade-up">
+      <div class="sticky top-0 bg-white/95 backdrop-blur-xs border-b border-[#E7E3D7] px-5 py-4 flex items-center justify-between gap-3 z-10">
+        <div>
+          <span id="zoom-modal-tag" class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#243C2E]/10 text-[#243C2E] mb-0.5">
+            Огляд пам’ятки
+          </span>
+          <h3 id="zoom-modal-title" class="text-base sm:text-lg font-extrabold text-[#212D26]">
+            Детальний огляд пам’ятки культури
+          </h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="zoom-toggle-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#F6F4EC] hover:bg-[#EFECE2] border border-[#E7E3D7] text-[#212D26] transition cursor-pointer">
+            Масштаб 100%
+          </button>
+          <button id="close-zoom-modal" type="button" class="w-9 h-9 rounded-xl bg-[#F6F4EC] hover:bg-[#EFECE2] border border-[#E7E3D7] text-[#212D26] font-bold flex items-center justify-center transition cursor-pointer" aria-label="Закрити">
+            ✕
+          </button>
+        </div>
+      </div>
+      <div class="p-4 sm:p-6">
+        <div class="rounded-2xl border border-[#E7E3D7] bg-[#F6F4EC] overflow-auto max-h-[66vh] flex items-center justify-center p-4">
+          <div id="zoom-media-container" class="transition-transform duration-200 origin-center w-full max-w-2xl"></div>
+        </div>
+        <p id="zoom-modal-hint" class="text-xs sm:text-sm text-[#6C736E] mt-3.5 text-center leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Верхня панель з XP та рангами -->
+  <header class="sticky top-0 z-30 bg-[#F6F4EC]/90 backdrop-blur-md border-b border-[#E7E3D7]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="back-menu-btn" type="button" class="icon-btn" aria-label="До меню">←</button>
+          <div class="w-10 h-10 rounded-[12px] flex items-center justify-center font-extrabold text-sm text-white shrink-0" style="background:#243C2E">HV</div>
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold text-[#243C2E] leading-tight">@hist.viktoria</div>
+            <div class="text-[11px] font-semibold text-[#6C736E] leading-tight truncate">Тема 7 НМТ • Річ Посполита (І пол. XVII ст.)</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div id="streak-pill" class="hidden px-3 py-1.5 rounded-[14px] bg-[#F6EBD4] text-xs font-bold text-[#8A6420] items-center gap-1">
+            <span aria-hidden="true">🔥</span><span id="streak-count">0</span>
+          </div>
+          <div class="bg-[#FAF9F4] border border-[#E7E3D7] px-3 py-1.5 rounded-[14px] flex items-center gap-1.5">
+            <span id="xp-badge" class="text-sm font-extrabold text-[#243C2E] whitespace-nowrap">0 XP</span>
+          </div>
+          <div class="hidden sm:flex bg-[#E6ECE8] border border-[#243C2E]/15 px-3 py-1.5 rounded-[14px] items-center gap-1.5">
+            <span id="rank-title" class="text-xs font-bold text-[#243C2E]">Джура</span>
+          </div>
+          <button id="reset-xp-btn" type="button" class="icon-btn" aria-label="Скинути прогрес" title="Скинути прогрес">↺</button>
+        </div>
+      </div>
+      <div class="mt-2.5 flex items-center gap-3 text-[11px] font-bold text-[#6C736E]">
+        <div class="flex-1 h-2 bg-[#E7E3D7] rounded-full overflow-hidden">
+          <div id="rank-bar" class="h-full bg-[#C9983E] rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <span id="rank-xp-label">0 / 120 XP</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Головний робочий простір -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <main id="app-root"></main>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * ТРЕНАЖЕР НМТ — ТЕМА 7 (@hist.viktoria)
+     * «Українські землі у складі Речі Посполитої в першій половині XVII ст.»
+     * =========================================================================
+     */
+
+    const STORAGE_KEY = 'nmt_hist_viktoria_topic7_v1';
+
+    const DEFAULT_STATE = {
+      xp: 0,
+      streak: 0,
+      bestStreak: 0,
+      completedModules: {},
+      learnedCards: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE };
+        const parsed = JSON.parse(raw);
+        return {
+          xp: typeof parsed.xp === 'number' ? parsed.xp : 0,
+          streak: typeof parsed.streak === 'number' ? parsed.streak : 0,
+          bestStreak: typeof parsed.bestStreak === 'number' ? parsed.bestStreak : 0,
+          completedModules: parsed.completedModules && typeof parsed.completedModules === 'object' ? parsed.completedModules : {},
+          learnedCards: Array.isArray(parsed.learnedCards) ? parsed.learnedCards : []
+        };
+      } catch (e) {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    const RANKS = [
+      { min: 0, max: 120, title: 'Джура' },
+      { min: 120, max: 300, title: 'Реєстровець' },
+      { min: 300, max: 540, title: 'Спудей колегіуму' },
+      { min: 540, max: 820, title: 'Осавул' },
+      { min: 820, max: 1180, title: 'Полковник' },
+      { min: 1180, max: 999999, title: 'Гетьман Сагайдачний' }
+    ];
+
+    function getRankDetails(xp) {
+      for (let i = 0; i < RANKS.length; i++) {
+        const r = RANKS[i];
+        if (xp < r.max || i === RANKS.length - 1) {
+          const span = Math.max(1, r.max - r.min);
+          const cur = Math.max(0, xp - r.min);
+          const pct = i === RANKS.length - 1 ? 100 : Math.min(100, Math.round((cur / span) * 100));
+          return { title: r.title, cur, span, pct, isMax: i === RANKS.length - 1 };
+        }
+      }
+      return { title: 'Джура', cur: 0, span: 120, pct: 0, isMax: false };
+    }
+
+    function recordAnswerStreak(isCorrect) {
+      if (isCorrect) {
+        state.streak = (state.streak || 0) + 1;
+        if (state.streak > (state.bestStreak || 0)) state.bestStreak = state.streak;
+      } else {
+        state.streak = 0;
+      }
+      saveState();
+      updateHeader();
+    }
+
+    function addXp(amount, reason = '') {
+      if (!amount || amount <= 0) return;
+      const comboBonus = state.streak >= 3 ? 5 : 0;
+      const totalAdd = amount + comboBonus;
+      const before = getRankDetails(state.xp).title;
+      state.xp += totalAdd;
+      saveState();
+      updateHeader();
+      const after = getRankDetails(state.xp).title;
+      const bonusLabel = comboBonus > 0 ? ` (+${comboBonus} комбо 🔥)` : '';
+      if (after !== before) {
+        showToast(`Новий ранг: ${after}! (+${totalAdd} XP)`, 'success');
+      } else if (reason) {
+        showToast(`+${totalAdd} XP${bonusLabel} • ${reason}`, 'xp');
+      }
+    }
+
+    function updateHeader() {
+      const info = getRankDetails(state.xp);
+      document.getElementById('xp-badge').textContent = `${state.xp} XP`;
+      document.getElementById('rank-title').textContent = info.title;
+      document.getElementById('rank-xp-label').textContent = info.isMax
+        ? 'Максимальний ранг!'
+        : `${info.cur} / ${info.span} XP`;
+      document.getElementById('rank-bar').style.width = `${info.pct}%`;
+
+      const streakPill = document.getElementById('streak-pill');
+      const streakCount = document.getElementById('streak-count');
+      if (state.streak >= 2) {
+        streakPill.classList.remove('hidden');
+        streakPill.classList.add('flex');
+        streakCount.textContent = `${state.streak} поспіль`;
+      } else {
+        streakPill.classList.add('hidden');
+        streakPill.classList.remove('flex');
+      }
+    }
+
+    function showToast(text, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const map = {
+        success: 'bg-[#243C2E] text-white border-[#4B6355]',
+        xp: 'bg-[#212D26] text-white border-[#33413C]',
+        info: 'bg-white text-[#212D26] border-[#E7E3D7]'
+      };
+      el.className = `${map[type] || map.info} border rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-lg pointer-events-auto animate-fade-up`;
+      el.textContent = text;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function mixOptions(item) {
+      const order = shuffle(item.options.map((_, i) => i));
+      return {
+        ...item,
+        options: order.map((i) => item.options[i]),
+        correct: order.indexOf(item.correct)
+      };
+    }
+
+    // =========================================================================
+    // 1. МОДУЛІ ГОЛОВНОГО МЕНЮ (6 РЕЖИМІВ)
+    // =========================================================================
+    const MODULES = [
+      {
+        id: 'sources',
+        xp: '+15 XP за відповідь',
+        accent: '#243C2E',
+        tint: '#DDEDE6',
+        title: 'Джерела',
+        meta: '10 завдань',
+        desc: 'Свідчення про походи, угоди та релігійне життя',
+        icon: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg>'
+      },
+      {
+        id: 'figures',
+        xp: '+15 XP за постать',
+        accent: '#8A6420',
+        tint: '#FBEBCB',
+        title: 'Постаті',
+        meta: '6 завдань',
+        desc: 'Гетьмани, митрополити та ватажки повстань',
+        icon: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg>'
+      },
+      {
+        id: 'culture',
+        xp: '+20 XP за пам’ятку',
+        accent: '#0F766E',
+        tint: '#D8EFEC',
+        title: 'Пам’ятки культури та персоналії',
+        meta: '7 пам’яток',
+        desc: 'Обов’язкові візуальні пам’ятки та персоналії НМТ',
+        icon: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5M5 9v10M9.5 9v10M14.5 9v10M19 9v10M3 20h18"/></svg>'
+      },
+      {
+        id: 'terms',
+        xp: '+15 XP за поняття',
+        accent: '#1E40AF',
+        tint: '#E0E7FA',
+        title: 'Терміни та поняття',
+        meta: '10 завдань',
+        desc: 'Поняття, угоди та суспільне життя XVII ст.',
+        icon: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>'
+      },
+      {
+        id: 'chrono',
+        xp: '+30 XP за раунд',
+        accent: '#6D28D9',
+        tint: '#EBE3FB',
+        title: 'Хронологія',
+        meta: '4 раунди',
+        desc: 'Обов’язкові дати Теми 7 за програмою НМТ',
+        icon: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>'
+      },
+      {
+        id: 'flashcards',
+        xp: '+10 XP за картку',
+        accent: '#9A3412',
+        tint: '#F9E4DA',
+        title: 'Флеш-картки',
+        meta: '16 карток',
+        desc: 'Лише обов’язкові дати, постаті та пам’ятки НМТ',
+        icon: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="13" height="14" rx="2"/><path d="M4 16V5a2 2 0 012-2h9"/></svg>'
+      }
+    ];
+
+    // =========================================================================
+    // 2. ДЖЕРЕЛА ТА ДОКУМЕНТИ НМТ (10 ЗАВДАНЬ ЗА ПРОГРАМОЮ НМТ)
+    // =========================================================================
+    const SOURCES_DATA = [
+      {
+        quote: "«Козацький гетьман з усім Військом Запорозьким прибув під стіни давньої фортеці на Дністрі у серпні 1621 р. й став табором поруч із польсько-литовським військом, зупинивши величезну армію султана Османа II...»",
+        question: "Про яку воєнну кампанію та кого з козацьких полководців ідеться в уривку?",
+        options: [
+          "Хотинську війну 1621 р. та гетьмана Петра Конашевича-Сагайдачного",
+          "Морський похід 1616 р. на Кафу та гетьмана Івана Сулиму",
+          "Повстання 1625 р. та гетьмана Михайла Дорошенка",
+          "Повстання 1630 р. та гетьмана Тараса Федоровича"
+        ],
+        correct: 0,
+        explanation: "У серпні–вересні 1621 р. 40-тисячне козацьке військо на чолі з Петром Конашевичем-Сагайдачним відіграло вирішальну роль у Хотинській війні проти Османської імперії."
+      },
+      {
+        quote: "«Вони спалили Варну, здобули Синоп, Трапезунд, а 1616 р. під проводом Сагайдачного зруйнували головний невільницький ринок Криму — Кафу, визволивши тисячі бранців...»",
+        question: "Який період в історії запорозького козацтва описує сучасник?",
+        options: [
+          "«Добу героїчних походів» (перші два десятиліття XVII ст.)",
+          "Період «Золотого спокою» (1638–1648 рр.)",
+          "Повстання під проводом Павла Павлюка",
+          "Доба «Ординації Війська Запорозького...»"
+        ],
+        correct: 0,
+        explanation: "Перші два десятиліття XVII ст. увійшли в історію як «доба героїчних походів» козаків на Османську імперію та Кримське ханство."
+      },
+      {
+        quote: "«У 1620 р. єрусалимський патріарх Феофан під охороною козацького війська таємно висвятив у Києві нового православного митрополита та п’ятьох єпископів...»",
+        question: "Хто став першим після Берестейської унії висвяченим православним митрополитом Київським у 1620 р.?",
+        options: ["Йов Борецький", "Петро Могила", "Мелетій Смотрицький", "Єлисей Плетенецький"],
+        correct: 0,
+        explanation: "У 1620 р. за сприяння гетьмана Петра Конашевича-Сагайдачного патріарх Феофан відновив вищу православну ієрархію, висвятивши митрополитом Йова Борецького."
+      },
+      {
+        quote: "«Польський король Владислав IV у 1632 р. підписав “Статті для заспокоєння руського народу”, якими офіційно визнав право на існування православної Київської митрополії...»",
+        question: "Хто очолив відновлену та легалізовану православну митрополію у 1632 р.?",
+        options: ["Петро Могила", "Йов Борецький", "Мелетій Смотрицький", "Єлисей Плетенецький"],
+        correct: 0,
+        explanation: "У 1632 р. уряд Речі Посполитої офіційно визнав православну церкву, а митрополитом Київським і Галицьким було обрано Петра Могилу."
+      },
+      {
+        quote: "«У 1615 р. київські міщани, духовенство та шляхта заснували братство, до якого згодом вступив гетьман Петро Конашевич-Сагайдачний “з усім Військом Запорозьким”...»",
+        question: "Який навчальний заклад утворився у 1632 р. внаслідок об’єднання школи цього братства та Лаврської школи Петра Могили?",
+        options: [
+          "Києво-Могилянський колегіум",
+          "Острозька академія",
+          "Львівська братська школа",
+          "Луцька братська школа"
+        ],
+        correct: 0,
+        explanation: "У 1632 р. Петро Могила об’єднав Київську братську та Лаврську школи, створивши Києво-Могилянський колегіум."
+      },
+      {
+        quote: "«Козацький реєстр встановлювався у розмірі 6 тисяч чоловік; решта “випищиків” мусила повернутися під владу панів. Угода була укладена восени 1625 р. після боїв на Куруковому озері...»",
+        question: "Хто з козацьких гетьманів підписав цю угоду з урядом Речі Посполитої?",
+        options: ["Михайло Дорошенко", "Марко Жмайло", "Тарас Федорович", "Іван Сулима"],
+        correct: 0,
+        explanation: "Під час повстання 1625 р. козаки обрали гетьманом Михайла Дорошенка, який уклав Куруківську угоду (6 тис. реєстру)."
+      },
+      {
+        quote: "«Вночі козаки переправилися через Дніпро, зненацька напали на польський табір під Переяславом і розгромили “золоту роту”...»",
+        question: "Про події якого козацько-селянського повстання йдеться в уривку?",
+        options: [
+          "Повстання 1630 р. під проводом Тараса Федоровича (Трясила)",
+          "Повстання 1625 р. під проводом Марка Жмайла",
+          "Повстання 1635 р. під проводом Івана Сулими",
+          "Повстання 1637–1638 рр. під проводом Павла Павлюка та Якова Острянина"
+        ],
+        correct: 0,
+        explanation: "У 1630 р. повстанці на чолі з Тарасом Федоровичем (Трясилом) здобули перемогу під Переяславом, домігшись збільшення реєстру до 8 тис. за Переяславською угодою."
+      },
+      {
+        quote: "«Збудована на Дніпрі фортеця не простояла й кількох місяців, як запорожці, повертаючись із морського походу, вночі штурмом здобули й зруйнували її...»",
+        question: "Яку фортецю та в якому році зруйнували запорожці на чолі з Іваном Сулимою?",
+        options: [
+          "Кодак, 1635 р.",
+          "Хотин, 1621 р.",
+          "Кафу, 1616 р.",
+          "Підгірці, 1635 р."
+        ],
+        correct: 0,
+        explanation: "У 1635 р. запорожці на чолі з Іваном Сулимою зруйнували щойно збудовану польську фортецю Кодак."
+      },
+      {
+        quote: "«Сеймова постанова 1638 р. скасовувала виборність козацької старшини та власне козацьке судочинство, зменшувала реєстр до 6 тисяч, а замість гетьмана призначала урядового комісара...»",
+        question: "Яку назву отримав цей документ Речі Посполитої?",
+        options: [
+          "«Ординація Війська Запорозького...»",
+          "«Статті для заспокоєння руського народу»",
+          "«Куруківська угода»",
+          "«Переяславська угода»"
+        ],
+        correct: 0,
+        explanation: "Після придушення повстань 1637–1638 рр. сейм ухвалив «Ординацію Війська Запорозького...» (1638 р.), що започаткувала десятиліття «Золотого спокою»."
+      },
+      {
+        quote: "«Цей твір є найвидатнішою пам’яткою української полемічної літератури початку XVII ст., написаною Мелетієм Смотрицьким 1610 р. як плач православної церкви за своїми дітьми...»",
+        question: "Яку назву мав цей полемічний твір?",
+        options: ["«Тренос» («Плач»)", "«Ключ царства небесного»", "«Апокрисис»", "«Требник»"],
+        correct: 0,
+        explanation: "«Тренос, тобто Плач єдиної святої соборної і апостольської церкви» (1610 р.) Мелетія Смотрицького став вершиною полемічної літератури."
+      }
+    ];
+
+    // =========================================================================
+    // 3. ПОСТАТІ ТА ДІЯЧІ (6 ЗАВДАНЬ ЗА ПРОГРАМОЮ НМТ)
+    // =========================================================================
+    const FIGURES_DATA = [
+      {
+        name: "Петро Конашевич-Сагайдачний",
+        role: "Обов’язкова персоналія НМТ • Гетьман реєстрового козацтва",
+        options: [
+          "Очолював морський похід на Кафу (1616 р.), вступив з усім Військом Запорозьким до Київського братства та прославився у Хотинській війні 1621 р.",
+          "Зруйнував польську фортецю Кодак на Дніпрі у 1635 р.",
+          "Підписав Куруківську угоду 1625 р. з польським урядом",
+          "Очолив козацько-селянське повстання 1637 р. та боровся під Кумейками"
+        ],
+        correct: 0,
+        explanation: "Петро Конашевич-Сагайдачний реформував козацьке військо, провів переможні походи, сприяв відновленню православної ієрархії (1620 р.) та відіграв вирішальну роль у Хотинській війні 1621 р."
+      },
+      {
+        name: "Петро Могила",
+        role: "Обов’язкова персоналія НМТ • Митрополит Київський і Галицький",
+        options: [
+          "Домігся легалізації православної церкви в Речі Посполитій (1632 р.) та заснував Києво-Могилянський колегіум",
+          "Був висвячений патріархом Феофаном першим православним митрополитом у 1620 р.",
+          "Написав відомий полемічний твір «Тренос» («Плач») у 1610 р.",
+          "Очолив козацьке військо під час Хотинської війни 1621 р."
+        ],
+        correct: 0,
+        explanation: "Петро Могила провів масштабну реформу православної церкви, уклав «Требник», реставрував київські святині й заснував Києво-Могилянський колегіум (1632 р.)."
+      },
+      {
+        name: "Йов Борецький",
+        role: "Митрополит Київський і Галицький (1620–1631)",
+        options: [
+          "Перший після Берестейської унії висвячений православний митрополит Київський (1620 р.)",
+          "Засновник Києво-Могилянського колегіуму (1632 р.)",
+          "Ватажок козацького повстання 1630 р.",
+          "Автор полемічного твору «Тренос» (1610 р.)"
+        ],
+        correct: 0,
+        explanation: "Йов Борецький у 1620 р. був висвячений єрусалимським патріархом Феофаном за підтримки П. Сагайдачного, відновивши вищу православну ієрархію."
+      },
+      {
+        name: "Михайло Дорошенко",
+        role: "Гетьман реєстрового козацтва",
+        options: [
+          "Підписав Куруківську угоду 1625 р. (реєстр 6 тис. козаків)",
+          "Зруйнував фортецю Кодак у 1635 р.",
+          "Очолив козацьке військо у Хотинській війні 1621 р.",
+          "Очолив повстання проти Речі Посполитої у 1638 р."
+        ],
+        correct: 0,
+        explanation: "Михайло Дорошенко уклав Куруківську угоду 1625 р. після повстання Марка Жмайла."
+      },
+      {
+        name: "Тарас Федорович (Трясило)",
+        role: "Гетьман нереєстрового козацтва (1630)",
+        options: [
+          "Очолив козацько-селянське повстання 1630 р. та здобув перемогу під Переяславом («Тарасова ніч»)",
+          "Уклав Куруківську угоду 1625 р. на Куруковому озері",
+          "Зруйнував польську фортецю Кодак у 1635 р.",
+          "Підписав «Ординацію Війська Запорозького» 1638 р."
+        ],
+        correct: 0,
+        explanation: "Тарас Федорович (Трясило) у 1630 р. очолив повстання, розгромивши коронне військо під Переяславом (Переяславська угода збільшила реєстр до 8 тис.)."
+      },
+      {
+        name: "Іван Сулима, Павло Павлюк, Яків Острянин, Дмитро Гуня",
+        role: "Ватажки козацько-селянських повстань 1635–1638 рр.",
+        options: [
+          "І. Сулима зруйнував фортецю Кодак (1635 р.), а П. Павлюк, Я. Острянин та Д. Гуня очолювали повстання 1637–1638 рр.",
+          "Підписали «Статті для заспокоєння руського народу» 1632 р.",
+          "Очолили морський похід козаків на Кафу у 1616 р.",
+          "Заснували Києво-Могилянський колегіум у 1632 р."
+        ],
+        correct: 0,
+        explanation: "У 1635 р. Іван Сулима зруйнував Кодак, а у 1637–1638 рр. відбулися козацько-селянські повстання під проводом П. Павлюка, Я. Острянина та Д. Гуні."
+      }
+    ];
+
+    // =========================================================================
+    // 4. КУЛЬТУРА ТА ПЕРСОНАЛІЇ НМТ: ВИКЛЮЧНО ОБОВ'ЯЗКОВІ ПАМ'ЯТКИ ТА ПОРТРЕТИ
+    // =========================================================================
+    const MONUMENTS_VISUALS = {
+      "boim_chapel": {
+        id: "boim_chapel",
+        name: "Каплиця Боїмів у Львові. 1609–1617 рр.",
+        location: "м. Львів (Катедральна площа)",
+        date: "1609–1617 рр.",
+        style: "Архітектура Ренесансу",
+        lockedPhoto: false,
+        wikiQueries: [
+          "Boim Chapel in Lviv",
+          "Kaplica Boimow Lwow"
+        ],
+        credit: "https://commons.wikimedia.org/",
+        dataUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Boim_Chapel_in_Lviv.jpg/800px-Boim_Chapel_in_Lviv.jpg",
+        nmtNote: "Обов’язкова візуальна пам’ятка НМТ. Усипальниця родини львівського купця Георгія Боїма (1609–1617 рр.), фасад якої суцільно вкритий різьбленим кам’яним декором і рельєфами на біблійні сюжети.",
+        zoomHint: "Зверни увагу на суцільне різьблення головного фасаду в три яруси та гранований купол зі скульптурою скорботного Христа."
+      },
+      "pidhirtsi_castle": {
+        id: "pidhirtsi_castle",
+        name: "Замок у Підгірцях (Львівська обл.). 1635–1640 рр.",
+        location: "с. Підгірці (Львівська обл.)",
+        date: "1635–1640 рр.",
+        style: "Ренесанс та раннє бароко",
+        lockedPhoto: false,
+        wikiQueries: [
+          "Підгорецький замок",
+          "Pidhirtsi Castle palace stairs"
+        ],
+        credit: "https://commons.wikimedia.org/",
+        dataUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Pidhirtsi_Castle_02.jpg/1024px-Pidhirtsi_Castle_02.jpg",
+        nmtNote: "Обов’язкова візуальна пам’ятка НМТ. Зразок поєднання ренесансного триповерхового палацу з бастіонними укріпленнями (1635–1640 рр.).",
+        zoomHint: ""
+      },
+      "illinska_subotiv": {
+        id: "illinska_subotiv",
+        name: "Іллінська церква в Суботові. 1653 р. (реконструкція)",
+        location: "с. Суботів (Черкаська обл.)",
+        date: "1653 р.",
+        style: "Перехід від ренесансної архітектури до українського бароко",
+        lockedPhoto: false,
+        wikiQueries: [
+          "Illinska church Subotiv",
+          "St Elijah Church Subotiv"
+        ],
+        credit: "https://commons.wikimedia.org/",
+        dataUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Subotiv_Illinska_cerkva_01.jpg/1024px-Subotiv_Illinska_cerkva_01.jpg",
+        nmtNote: "Обов’язкова візуальна пам’ятка НМТ. Кам’яна церква-усипальниця, збудована коштом Богдана Хмельницького; яскравий приклад переходу від ренесансної архітектури до українського бароко.",
+        zoomHint: "Зверни увагу на товсті оборонні мури з бійницями, фігурний бароковий фронтон та окремо розташовану дзвіницю."
+      },
+      "zbarazky_portrait": {
+        id: "zbarazky_portrait",
+        name: "Портрет князя Криштофа Збаразького. Після 1622 р.",
+        location: "Львівська національна галерея мистецтв",
+        date: "Після 1622 р.",
+        style: "Портретний живопис (сарматський портрет)",
+        lockedPhoto: false,
+        wikiQueries: [
+          "Krzysztof Zbaraski portrait",
+          "Портрет Криштофа Збаразького"
+        ],
+        credit: "https://commons.wikimedia.org/",
+        dataUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Krzysztof_Zbaraski.jpg/640px-Krzysztof_Zbaraski.jpg",
+        nmtNote: "Обов’язкова візуальна пам’ятка НМТ. Парадний портрет на повен зріст князя Криштофа Збаразького у розкішному шляхетському вбранні (делії та жупані).",
+        zoomHint: "Зверни увагу на зображення постаті на повен зріст, багату золотисто-помаранчеву делію, хутряну шапку та шаблю на поясі."
+      },
+      "sahaidachny_woodcut": {
+        id: "sahaidachny_woodcut",
+        name: "Портрет Петра Конашевича-Сагайдачного. 1622 р. Гравюра",
+        location: "Києво-Печерська друкарня (з «Віршів...» К. Саковича)",
+        date: "1622 р.",
+        style: "Книжкова графіка (гравюра-дереворит)",
+        lockedPhoto: false,
+        wikiQueries: [
+          "Petro Konashevych-Sahaidachny 1622",
+          "Sahaidachny 1622 woodcut"
+        ],
+        credit: "https://commons.wikimedia.org/",
+        dataUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Petro_Konashevych-Sahaidachny_1622.jpg/768px-Petro_Konashevych-Sahaidachny_1622.jpg",
+        nmtNote: "Обов’язкова візуальна пам’ятка НМТ. Кінний портрет-гравюра гетьмана Петра Конашевича-Сагайдачного з книги Касіяна Саковича «Вірші на жалісний погреб...» (1622 р.).",
+        zoomHint: "Зверни увагу на кінну постать гетьмана з булавою в руці, герб Війська Запорозького ліворуч та напис угорі гравюри."
+      },
+      "petro_mohyla_person": {
+        id: "petro_mohyla_person",
+        name: "Петро Могила (обов’язкова персоналія для розпізнавання)",
+        location: "Митрополит Київський і Галицький (1632–1647)",
+        date: "Перша половина XVII ст.",
+        style: "Обов’язкова персоналія програми НМТ",
+        lockedPhoto: false,
+        wikiQueries: [
+          "Petro Mohyla portrait",
+          "Peter Mogila"
+        ],
+        credit: "https://commons.wikimedia.org/",
+        dataUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Petro_Mohyla.jpg/640px-Petro_Mohyla.jpg",
+        nmtNote: "Обов’язкова персоналія для розпізнавання за програмою НМТ. Митрополит Київський і Галицький (1632–1647 рр.), який домігся легалізації православної церкви та заснував Києво-Могилянський колегіум.",
+        zoomHint: "Зверни увагу на архієрейське вбрання, митрополичий посох у лівій руці, благословляючий жест правої руки та родовий герб у верхньому куті."
+      },
+      "sahaidachny_person": {
+        id: "sahaidachny_person",
+        name: "Петро Конашевич-Сагайдачний (обов’язкова персоналія для розпізнавання)",
+        location: "Гетьман реєстрового козацтва",
+        date: "Перша половина XVII ст.",
+        style: "Обов’язкова персоналія програми НМТ",
+        lockedPhoto: false,
+        wikiQueries: [
+          "Petro Konashevych-Sahaidachny portrait",
+          "Petro Sahaidachny"
+        ],
+        credit: "https://commons.wikimedia.org/",
+        dataUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Petro_Konashevych-Sahaidachny.jpg/640px-Petro_Konashevych-Sahaidachny.jpg",
+        nmtNote: "Обов’язкова персоналія для розпізнавання за програмою НМТ. Гетьман реєстрового козацтва, керівник походів на Кафу (1616 р.) та Хотинської війни (1621 р.), меценат Київського братства.",
+        zoomHint: "Зверни увагу на портрет у червоному жупані й хутряній шапці із золотою гетьманською булавою в руці та ініціалами «П К С» на гербі."
+      }
+    };
+
+    const NO_PHOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#EFECE2"/><text x="400" y="300" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#6C736E">Фото пам’ятки завантажується...</text></svg>');
+
+    async function findPhoto(queries) {
+      for (const q of queries) {
+        try {
+          const url = 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=' +
+            encodeURIComponent(q + ' filetype:bitmap') +
+            '&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url&iiurlwidth=1024&format=json&origin=*';
+          const data = await (await fetch(url)).json();
+          const pages = Object.values((data.query && data.query.pages) || {}).sort((a, b) => a.index - b.index);
+          for (const p of pages) {
+            const ii = p.imageinfo && p.imageinfo[0];
+            if (ii && /\.(jpe?g|png)$/i.test(p.title)) {
+              return { src: ii.thumburl || ii.url, page: ii.descriptionurl };
+            }
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    function attachMonumentPhoto(mon) {
+      if (mon.lockedPhoto) return;
+      findPhoto(mon.wikiQueries).then((r) => {
+        if (!r) return;
+        mon.dataUrl = r.src;
+        mon.credit = r.page || mon.credit;
+        document.querySelectorAll('img[data-mon-img="' + mon.id + '"]').forEach((el) => {
+          el.src = r.src;
+        });
+        document.querySelectorAll('a[data-mon-credit="' + mon.id + '"]').forEach((el) => {
+          el.href = mon.credit;
+        });
+      });
+    }
+
+    Object.values(MONUMENTS_VISUALS).forEach((mon) => {
+      attachMonumentPhoto(mon);
+    });
+
+    // --- 7 ВІЗУАЛЬНИХ ТЕСТІВ ДО ОБОВ'ЯЗКОВИХ ПАМ'ЯТОК І ПЕРСОНАЛІЙ ---
+    const CULTURE_QUIZ_DATA = [
+      {
+        monumentId: "boim_chapel",
+        prompt: "Яку обов’язкову візуальну пам’ятку архітектури Ренесансу зображено на фото?",
+        options: [
+          "Каплиця Боїмів у Львові. 1609–1617 рр.",
+          "Замок у Підгірцях (Львівська обл.). 1635–1640 рр.",
+          "Іллінська церква в Суботові. 1653 р.",
+          "Успенська церква у Львові"
+        ],
+        correct: 0,
+        explanation: "Каплиця Боїмів у Львові (1609–1617 рр., Ренесанс) вирізняється суцільним різьбленим декором головного фасаду."
+      },
+      {
+        monumentId: "pidhirtsi_castle",
+        prompt: "Яку обов’язкову візуальну пам’ятку архітектури зображено на фото?",
+        options: [
+          "Замок у Підгірцях (Львівська обл.). 1635–1640 рр.",
+          "Каплиця Боїмів у Львові. 1609–1617 рр.",
+          "Іллінська церква в Суботові. 1653 р.",
+          "Хотинська фортеця"
+        ],
+        correct: 0,
+        explanation: "Замок у Підгірцях (Львівська обл., 1635–1640 рр.) — взірець поєднання палацової архітектури з бастіонними укріпленнями."
+      },
+      {
+        monumentId: "illinska_subotiv",
+        prompt: "Яку пам’ятку архітектури, що засвідчує перехід від ренесансної архітектури до українського бароко, зображено на фото?",
+        options: [
+          "Іллінська церква в Суботові. 1653 р.",
+          "Каплиця Боїмів у Львові. 1609–1617 рр.",
+          "Замок у Підгірцях. 1635–1640 рр.",
+          "Софійський собор у Києві"
+        ],
+        correct: 0,
+        explanation: "Іллінська церква в Суботові (1653 р.) — пам’ятка переходу від ренесансної архітектури до українського бароко."
+      },
+      {
+        monumentId: "zbarazky_portrait",
+        prompt: "Яку обов’язкову пам’ятку портретного живопису зображено на фото?",
+        options: [
+          "Портрет князя Криштофа Збаразького, після 1622 р.",
+          "Портрет Петра Конашевича-Сагайдачного, 1622 р.",
+          "Портрет митрополита Петра Могили",
+          "Портрет гетьмана Богдана Хмельницького"
+        ],
+        correct: 0,
+        explanation: "Портрет князя Криштофа Збаразького (після 1622 р.) — визначна пам’ятка українського парадного портретного живопису."
+      },
+      {
+        monumentId: "sahaidachny_woodcut",
+        prompt: "Яку пам’ятку книжкової графіки 1622 р. зображено на фото?",
+        options: [
+          "Портрет Петра Конашевича-Сагайдачного. 1622 р. Гравюра",
+          "Портрет князя Криштофа Збаразького, після 1622 р.",
+          "Ілюстрацію до «Треносу» Мелетія Смотрицького",
+          "Портрет митрополита Йова Борецького"
+        ],
+        correct: 0,
+        explanation: "Портрет-гравюра гетьмана Петра Конашевича-Сагайдачного 1622 р. вміщений у «Віршах на жалісний погреб...» Касіяна Саковича."
+      },
+      {
+        monumentId: "petro_mohyla_person",
+        prompt: "Кого з обов’язкових історичних діячів для розпізнавання за програмою НМТ зображено на портреті?",
+        options: [
+          "Петро Могила",
+          "Петро Конашевич-Сагайдачний",
+          "Йов Борецький",
+          "Криштоф Збаразький"
+        ],
+        correct: 0,
+        explanation: "На портреті — митрополит Київський і Галицький Петро Могила (1632–1647 рр.), реформатор церкви та засновник Києво-Могилянського колегіуму."
+      },
+      {
+        monumentId: "sahaidachny_person",
+        prompt: "Кого з обов’язкових історичних діячів для розпізнавання за програмою НМТ зображено на портреті?",
+        options: [
+          "Петро Конашевич-Сагайдачний",
+          "Петро Могила",
+          "Михайло Дорошенко",
+          "Тарас Федорович (Трясило)"
+        ],
+        correct: 0,
+        explanation: "На портреті — гетьман реєстрового козацтва Петро Конашевич-Сагайдачний, керівник походу на Кафу (1616 р.) та Хотинської війни (1621 р.)."
+      }
+    ];
+
+    // =========================================================================
+    // 5. ТЕРМІНИ ТА ПОНЯТТЯ (10 ЗАВДАНЬ ЗА ПРОГРАМОЮ НМТ)
+    // =========================================================================
+    const TERMS_DATA = [
+      {
+        tag: "Козацтво",
+        prompt: "Хто такі «випищики» в історії українського козацтва першої половини XVII ст.?",
+        options: [
+          "Козаки, виключені зі списку (реєстру) за умовами угод із урядом Речі Посполитої",
+          "Козаки, які офіційно перебували на державній військовій службі й отримували платню",
+          "Виборні члени козацької старшини на Запорозькій Січі",
+          "Представники польської адміністрації в реєстровому війську"
+        ],
+        correct: 0,
+        explanation: "Після укладення угод (Куруківської 1625 р., Переяславської 1630 р. тощо) козаків, не внесених до реєстру, називали «випищиками»."
+      },
+      {
+        tag: "Козацтво",
+        prompt: "Що таке «чайка» в козацькому військовому мистецтві?",
+        options: [
+          "Швидкохідний безпалубний човен запорожців, обшитий по бортах очеретом, для морських походів",
+          "Легка польова гармата козацької артилерії",
+          "Укріплений табір із возів, скріплених ланцюгами",
+          "Символ гетьманської влади"
+        ],
+        correct: 0,
+        explanation: "Чайки вміщували 50–70 козаків і дозволяли запорожцям здійснювати стрімкі морські походи на володіння Османської імперії."
+      },
+      {
+        tag: "Релігійне життя",
+        prompt: "Що передбачали «Статті для заспокоєння руського народу» 1632 р.?",
+        options: [
+          "Офіційне визнання урядом Речі Посполитої православної церкви (Київської митрополії) на чолі з Петром Могилою",
+          "Остаточну заборону православної церкви на українських землях",
+          "Укладення Берестейської церковної унії",
+          "Збільшення козацького реєстру до 40 тисяч чоловік"
+        ],
+        correct: 0,
+        explanation: "У 1632 р. король Владислав IV підписав «Статті для заспокоєння руського народу», легалізувавши православну ієрархію."
+      },
+      {
+        tag: "Політичний устрій",
+        prompt: "Що таке «Ординація Війська Запорозького...» 1638 р.?",
+        options: [
+          "Постанова сейму Речі Посполитої, що скасовувала виборність старшини, ліквідовувала козацьке судочинство та підпорядковувала реєстровців урядовому комісару",
+          "Договір про союз козаків із Кримським ханством",
+          "Угода про спільний похід проти Османської імперії",
+          "Грамота на заснування Києво-Могилянського колегіуму"
+        ],
+        correct: 0,
+        explanation: "«Ординація...» 1638 р. різко обмежувала права козацтва після поразки повстань 1637–1638 рр."
+      },
+      {
+        tag: "Періодизація",
+        prompt: "Яку назву в історії отримали перші два десятиліття XVII ст. в житті запорозького козацтва?",
+        options: [
+          "«Доба героїчних походів»",
+          "«Золотий спокій»",
+          "«Руїна»",
+          "«Велике розселення»"
+        ],
+        correct: 0,
+        explanation: "Морські рейди запорожців на Кафу, Стамбул, Синоп, Трапезунд та Хотинська війна 1621 р. сформували «добу героїчних походів»."
+      },
+      {
+        tag: "Періодизація",
+        prompt: "Який період польська шляхта називала «Золотим спокоєм»?",
+        options: [
+          "Десятиліття 1638–1648 рр. після придушення козацько-селянських повстань",
+          "Часи гетьманування Петра Конашевича-Сагайдачного",
+          "Період після підписання Люблінської унії 1569 р.",
+          "Часи морських походів козаків на Крим"
+        ],
+        correct: 0,
+        explanation: "Період 1638–1648 рр. характеризувався придушенням козацьких виступів і посиленням магнатського та шляхетського гніту."
+      },
+      {
+        tag: "Культура та освіта",
+        prompt: "Що таке «колегіум» в освіті українських земель XVII ст.?",
+        options: [
+          "Вищий або середній навчальний заклад (наприклад, Києво-Могилянський колегіум), утворений 1632 р.",
+          "Орган міського самоврядування за магдебурзьким правом",
+          "Рада козацької старшини на Запорозькій Січі",
+          "Об’єднання ремісників у місті"
+        ],
+        correct: 0,
+        explanation: "Києво-Могилянський колегіум (утворений 1632 р. П. Могилою) став першим вищим навчальним закладом на теренах України."
+      },
+      {
+        tag: "Культура",
+        prompt: "Що таке «полемічна література»?",
+        options: [
+          "Релігійно-публіцистичні твори кінця XVI — першої половини XVII ст., присвячені питанням унії та захисту православ’я (зокрема «Тренос» М. Смотрицького)",
+          "Козацькі літописи про Національно-визвольну війну",
+          "Князівські грамоти на заснування міст",
+          "Урядові постанови сейму Речі Посполитої"
+        ],
+        correct: 0,
+        explanation: "Найвидатнішим твором полемічної літератури XVII ст. став «Тренос» («Плач») Мелетія Смотрицького (1610 р.)."
+      },
+      {
+        tag: "Мистецтво",
+        prompt: "Що таке «гравюра» в українському мистецтві XVII ст.?",
+        options: [
+          "Відбиток на папері з малюнка, вирізьбленого на дерев’яній дошці або металевій пластині (наприклад, портрет П. Сагайдачного 1622 р.)",
+          "Настінний розпис по сирій штукатурці у храмі",
+          "Скульптурне оздоблення фасаду кам’яниці",
+          "Портретний живопис олійними фарбами на полотні"
+        ],
+        correct: 0,
+        explanation: "У XVII ст. книжкова гравюра набула розквіту у виданнях Києво-Печерської та Львівської братської друкарень."
+      },
+      {
+        tag: "Угоди",
+        prompt: "Який розмір козацького реєстру встановлювала Куруківська угода 1625 р.?",
+        options: [
+          "6 тисяч козаків",
+          "8 тисяч козаків",
+          "20 тисяч козаків",
+          "40 тисяч козаків"
+        ],
+        correct: 0,
+        explanation: "Куруківська угода 1625 р. встановлювала 6-тисячний реєстр (а Переяславська угода 1630 р. збільшила його до 8 тисяч)."
+      }
+    ];
+
+    // =========================================================================
+    // 6. ХРОНОЛОГІЯ (4 РАУНДИ — ЛИШЕ ОБОВ'ЯЗКОВІ ДАТИ ТЕМИ 7 ЗА ПРОГРАМОЮ НМТ)
+    // =========================================================================
+    const CHRONO_ROUNDS = [
+      {
+        title: "Раунд 1 • Обов’язкові дати Теми 7 за програмою НМТ",
+        events: [
+          {
+            id: "t7_r1_1",
+            order: 1,
+            year: "1616 р.",
+            label: "Здобуття запорожцями на чолі з П. Конашевичем-Сагайдачним турецької фортеці Кафа"
+          },
+          {
+            id: "t7_r1_2",
+            order: 2,
+            year: "1620 р.",
+            label: "Відновлення вищої православної церковної ієрархії (висвячення митрополита Йова Борецького)"
+          },
+          {
+            id: "t7_r1_3",
+            order: 3,
+            year: "1621 р.",
+            label: "Хотинська війна проти Османської імперії"
+          },
+          {
+            id: "t7_r1_4",
+            order: 4,
+            year: "1632 р.",
+            label: "«Статті для заспокоєння руського народу» та утворення Києво-Могилянського колегіуму"
+          }
+        ]
+      },
+      {
+        title: "Раунд 2 • Козацькі повстання та угоди 1625–1638 рр.",
+        events: [
+          {
+            id: "t7_r2_1",
+            order: 1,
+            year: "1625 р.",
+            label: "Повстання під проводом М. Жмайла та підписання Куруківської угоди М. Дорошенком"
+          },
+          {
+            id: "t7_r2_2",
+            order: 2,
+            year: "1630 р.",
+            label: "Повстання під проводом Тараса Федоровича (Трясила) та Переяславська угода"
+          },
+          {
+            id: "t7_r2_3",
+            order: 3,
+            year: "1635 р.",
+            label: "Зруйнування запорожцями на чолі з Іваном Сулимою фортеці Кодак"
+          },
+          {
+            id: "t7_r2_4",
+            order: 4,
+            year: "1637–1638 рр.",
+            label: "Повстання під проводом П. Павлюка, Я. Острянина, Д. Гуні та ухвалення «Ординації...»"
+          }
+        ]
+      },
+      {
+        title: "Раунд 3 • Від Кафи до легалізації православної церкви",
+        events: [
+          {
+            id: "t7_r3_1",
+            order: 1,
+            year: "1616 р.",
+            label: "Морський похід козаків на чолі з П. Сагайдачним і здобуття Кафи"
+          },
+          {
+            id: "t7_r3_2",
+            order: 2,
+            year: "1620 р.",
+            label: "Висвячення патріархом Феофаном православного митрополита Йова Борецького"
+          },
+          {
+            id: "t7_r3_3",
+            order: 3,
+            year: "1621 р.",
+            label: "Перемога у Хотинській війні"
+          },
+          {
+            id: "t7_r3_4",
+            order: 4,
+            year: "1632 р.",
+            label: "Підписання «Статей для заспокоєння руського народу» та обрання митрополитом Петра Могили"
+          }
+        ]
+      },
+      {
+        title: "Раунд 4 • Події 1621–1638 років",
+        events: [
+          {
+            id: "t7_r4_1",
+            order: 1,
+            year: "1621 р.",
+            label: "Хотинська війна"
+          },
+          {
+            id: "t7_r4_2",
+            order: 2,
+            year: "1625 р.",
+            label: "Укладення Куруківської угоди"
+          },
+          {
+            id: "t7_r4_3",
+            order: 3,
+            year: "1632 р.",
+            label: "Заснування Києво-Могилянського колегіуму"
+          },
+          {
+            id: "t7_r4_4",
+            order: 4,
+            year: "1637–1638 рр.",
+            label: "Повстання під проводом П. Павлюка, Я. Острянина, Д. Гуні та «Ординація Війська Запорозького»"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 7. ФЛЕШ-КАРТКИ ПАМ'ЯТІ (16 КАРТОК — ЛИШЕ ОБОВ'ЯЗКОВІ ДАТИ, ПОСТАТІ ТА ПАМ'ЯТКИ)
+    // =========================================================================
+    const FLASHCARDS_DATA = [
+      // Обов'язкові дати Теми 7 за програмою НМТ (7)
+      {
+        id: "t7_d1",
+        cat: "Дати",
+        front: "1616 р.",
+        back: "Здобуття запорожцями на чолі з П. Конашевичем-Сагайдачним турецької фортеці Кафа"
+      },
+      {
+        id: "t7_d2",
+        cat: "Дати",
+        front: "1620 р.",
+        back: "Відновлення вищої православної церковної ієрархії (висвячення митрополита Йова Борецького)"
+      },
+      {
+        id: "t7_d3",
+        cat: "Дати",
+        front: "1621 р.",
+        back: "Хотинська війна; вирішальна участь 40-тисячного козацького війська на чолі з П. Конашевичем-Сагайдачним"
+      },
+      {
+        id: "t7_d4",
+        cat: "Дати",
+        front: "1625 р.",
+        back: "Козацьке повстання під проводом М. Жмайла; підписання М. Дорошенком Куруківської угоди (6 тис. реєстру)"
+      },
+      {
+        id: "t7_d5",
+        cat: "Дати",
+        front: "1630 р.",
+        back: "Козацько-селянське повстання під проводом Тараса Федоровича (Трясила); Переяславська угода (8 тис. реєстру)"
+      },
+      {
+        id: "t7_d6",
+        cat: "Дати",
+        front: "1632 р.",
+        back: "«Статті для заспокоєння руського народу» (легалізація православної церкви, митрополит П. Могила); заснування Києво-Могилянського колегіуму"
+      },
+      {
+        id: "t7_d7",
+        cat: "Дати",
+        front: "1637–1638 рр.",
+        back: "Козацько-селянські повстання під проводом П. Павлюка, Я. Острянина, Д. Гуні; «Ординація Війська Запорозького...» (1638 р.)"
+      },
+      // Обов'язкові персоналії (2)
+      {
+        id: "t7_p1",
+        cat: "Постаті",
+        front: "Петро Конашевич-Сагайдачний",
+        back: "Гетьман реєстрового козацтва, герой походу на Кафу (1616 р.) та Хотинської війни (1621 р.), меценат Київського братства"
+      },
+      {
+        id: "t7_p2",
+        cat: "Постаті",
+        front: "Петро Могила",
+        back: "Митрополит Київський і Галицький (1632–1647), домігся легалізації православної церкви та заснував Києво-Могилянський колегіум"
+      },
+      // Обов'язкові пам'ятки культури (5)
+      {
+        id: "t7_c1",
+        cat: "Культура",
+        front: "Каплиця Боїмів у Львові",
+        back: "1609–1617 рр., Ренесанс; фасад суцільно вкритий кам’яним різьбленням"
+      },
+      {
+        id: "t7_c2",
+        cat: "Культура",
+        front: "Замок у Підгірцях (Львівська обл.)",
+        back: "1635–1640 рр.; поєднання ренесансного палацу та бастіонних укріплень"
+      },
+      {
+        id: "t7_c3",
+        cat: "Культура",
+        front: "Іллінська церква в Суботові",
+        back: "1653 р. (реконструкція); перехід від ренесансної архітектури до українського бароко"
+      },
+      {
+        id: "t7_c4",
+        cat: "Культура",
+        front: "Портрет князя Криштофа Збаразького",
+        back: "Після 1622 р.; пам’ятка українського парадного портретного живопису"
+      },
+      {
+        id: "t7_c5",
+        cat: "Культура",
+        front: "Портрет Петра Конашевича-Сагайдачного",
+        back: "1622 р., гравюра з «Віршів на жалісний погреб...» Касіяна Саковича"
+      },
+      // Терміни (2)
+      {
+        id: "t7_t1",
+        cat: "Терміни",
+        front: "Випищики",
+        back: "Козаки, виключені зі списку (реєстру) за умовами угод із урядом Речі Посполитої"
+      },
+      {
+        id: "t7_t2",
+        cat: "Терміни",
+        front: "«Золотий спокій»",
+        back: "Десятиліття 1638–1648 рр. після придушення козацьких повстань та ухвалення «Ординації Війська Запорозького...»"
+      }
+    ];
+
+    // =========================================================================
+    // 8. МАРШРУТИЗАТОР ТА ІНТЕРФЕЙС МОДУЛІВ ТРЕНАЖЕРА
+    // =========================================================================
+    state.learnedCards = state.learnedCards.filter((id) => FLASHCARDS_DATA.some((c) => c.id === id));
+    const appRoot = document.getElementById('app-root');
+    let activeKeyHandler = null;
+
+    function setKeyboardHandler(fn) {
+      if (activeKeyHandler) {
+        document.removeEventListener('keydown', activeKeyHandler);
+        activeKeyHandler = null;
+      }
+      if (typeof fn === 'function') {
+        activeKeyHandler = fn;
+        document.addEventListener('keydown', activeKeyHandler);
+      }
+    }
+
+    let currentRoute = 'menu';
+
+    function goTo(route) {
+      currentRoute = route;
+      setKeyboardHandler(null);
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderApp() {
+      updateHeader();
+      document.getElementById('back-menu-btn').hidden = currentRoute === 'menu';
+      appRoot.innerHTML = '';
+      appRoot.className = 'animate-fade-up';
+
+      if (currentRoute === 'menu') {
+        renderMenuScreen();
+      } else if (currentRoute === 'sources') {
+        renderStandardQuiz({
+          moduleId: 'sources',
+          title: 'Джерела',
+          subtitle: '',
+          items: shuffle(SOURCES_DATA).map(mixOptions),
+          xpReward: 15,
+          renderStimulus: (item) => `
+            <blockquote class="bg-[#F6F4EC] border-l-4 border-[#243C2E] rounded-r-2xl p-4 sm:p-6 text-base sm:text-lg font-medium text-[#212D26] leading-relaxed italic mb-4">
+              ${escapeHtml(item.quote)}
+            </blockquote>
+            <p class="text-base sm:text-lg font-extrabold text-[#212D26]">${escapeHtml(item.question)}</p>
+          `
+        });
+      } else if (currentRoute === 'figures') {
+        renderStandardQuiz({
+          moduleId: 'figures',
+          title: 'Постаті',
+          subtitle: '',
+          items: shuffle(FIGURES_DATA).map(mixOptions),
+          xpReward: 15,
+          renderStimulus: (item) => `
+            <div class="bg-gradient-to-br from-[#F6F4EC] to-[#F3E9D8] border border-[#E7E3D7] rounded-2xl p-5 sm:p-6">
+              <h3 class="font-editorial text-2xl sm:text-3xl text-[#212D26]">${escapeHtml(item.name)}</h3>
+            </div>
+          `
+        });
+      } else if (currentRoute === 'culture') {
+        renderCultureModule();
+      } else if (currentRoute === 'terms') {
+        renderStandardQuiz({
+          moduleId: 'terms',
+          title: 'Терміни та поняття',
+          subtitle: '',
+          items: shuffle(TERMS_DATA).map(mixOptions),
+          xpReward: 15,
+          renderStimulus: (item) => `
+            <div class="bg-[#F6F4EC] border border-[#E7E3D7] rounded-2xl p-5 sm:p-6">
+              <p class="text-base sm:text-lg font-bold text-[#212D26] leading-relaxed">
+                ${escapeHtml(item.prompt)}
+              </p>
+            </div>
+          `
+        });
+      } else if (currentRoute === 'chrono') {
+        renderChronoBattle();
+      } else if (currentRoute === 'flashcards') {
+        renderFlashcards();
+      }
+    }
+
+    // --- ГОЛОВНИЙ ЕКРАН (МЕНЮ 6 МОДУЛІВ) ---
+    function renderMenuScreen() {
+      const doneCount = Object.keys(state.completedModules).filter((k) => state.completedModules[k]).length;
+
+      const wrap = document.createElement('div');
+      wrap.innerHTML = `
+        <section class="hero mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block bg-[#F1E3E4] text-[#7D3B43] text-xs font-extrabold px-3.5 py-1.5 rounded-full mb-3">НМТ • Тема 7</span>
+            <h1 class="font-editorial text-xl sm:text-3xl text-[#243C2E] leading-tight">Українські землі у складі Речі Посполитої в першій половині XVII ст.</h1>
+          </div>
+          <div class="shrink-0 bg-[#F6F4EC] border border-[#E7E3D7] rounded-[16px] px-4 py-3 text-center sm:text-right">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#6C736E]">Пройдено модулів</div>
+            <div class="text-lg font-extrabold text-[#243C2E]">${doneCount} / ${MODULES.length}</div>
+            <div class="text-[11px] font-semibold text-[#6C736E]">Картки ${state.learnedCards.length} / ${FLASHCARDS_DATA.length}</div>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          ${MODULES.map((m) => {
+            const done = !!state.completedModules[m.id];
+            return `
+              <article data-go="${m.id}" class="mode-card p-6 cursor-pointer flex flex-col justify-between group" tabindex="0" role="button">
+                <div>
+                  <div class="flex items-start justify-between gap-3 mb-5">
+                    <div class="module-icon" style="--accent:${m.accent};--tint:${m.tint};border:1px solid #E7E3D7;border-radius:14px">${m.icon}</div>
+                    <span class="${done ? 'bg-[#E6ECE8] text-[#243C2E]' : 'bg-[#F1E3E4] text-[#7D3B43]'} text-xs font-extrabold px-3.5 py-1.5 rounded-full">${done ? '✓ Пройдено' : escapeHtml(m.meta)}</span>
+                  </div>
+                  <h2 class="font-editorial text-xl text-[#243C2E] leading-tight mb-1">${escapeHtml(m.title)}</h2>
+                  <p class="text-sm text-[#6C736E]">${escapeHtml(m.desc)}</p>
+                </div>
+                <div class="mt-5 pt-3 border-t border-[#E7E3D7] flex items-center justify-between text-xs font-extrabold text-[#243C2E]">
+                  <span class="text-[#8A6420]">${escapeHtml(m.xp)}</span>
+                  <span>Розпочати <span class="inline-block group-hover:translate-x-1 transition-transform">→</span></span>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      wrap.querySelectorAll('[data-go]').forEach((btn) => {
+        btn.addEventListener('click', () => goTo(btn.getAttribute('data-go')));
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            goTo(btn.getAttribute('data-go'));
+          }
+        });
+      });
+
+      appRoot.appendChild(wrap);
+    }
+
+    // --- УНІВЕРСАЛЬНИЙ ТЕСТОВИЙ МОДУЛЬ (ДЖЕРЕЛА, ПОСТАТІ, ТЕРМІНИ) ---
+    function renderStandardQuiz({ moduleId, title, subtitle, items, xpReward, renderStimulus }) {
+      let idx = 0;
+      let score = 0;
+      let answered = false;
+      let sessionXp = 0;
+
+      const wrap = document.createElement('div');
+      appRoot.appendChild(wrap);
+
+      function selectChoice(chosen) {
+        if (answered) return;
+        const item = items[idx];
+        if (chosen < 0 || chosen >= item.options.length) return;
+        answered = true;
+        const ok = chosen === item.correct;
+        recordAnswerStreak(ok);
+
+        wrap.querySelectorAll('.choice-btn').forEach((b, bIdx) => {
+          b.disabled = true;
+          b.classList.remove('hover:border-[#C9983E]', 'hover:bg-[#F6F4EC]', 'cursor-pointer');
+          if (bIdx === item.correct) {
+            b.classList.remove('border-[#E7E3D7]', 'bg-white');
+            b.classList.add('border-[#4B6355]', 'bg-[#4B6355]/10');
+          } else if (bIdx === chosen && !ok) {
+            b.classList.remove('border-[#E7E3D7]', 'bg-white');
+            b.classList.add('border-[#7D3B43]', 'bg-[#7D3B43]/10');
+          }
+        });
+
+        const fb = document.getElementById('quiz-feedback');
+        fb.classList.remove('hidden');
+
+        if (ok) {
+          score += 1;
+          const bonus = state.streak >= 3 ? 5 : 0;
+          sessionXp += xpReward + bonus;
+          addXp(xpReward, 'Правильна відповідь');
+          fb.className = 'mt-5 p-4 sm:p-5 rounded-2xl border border-[#4B6355]/35 bg-[#4B6355]/8 text-[#243C2E] animate-fade-up';
+          fb.innerHTML = `
+            <div class="font-extrabold text-sm sm:text-base">✓ Правильно! +${xpReward + bonus} XP</div>
+          `;
+        } else {
+          fb.className = 'mt-5 p-4 sm:p-5 rounded-2xl border border-[#7D3B43]/35 bg-[#7D3B43]/8 text-[#7D3B43] animate-fade-up';
+          fb.innerHTML = `
+            <div class="font-extrabold text-sm sm:text-base">✕ Не зовсім так. Правильна відповідь: «${escapeHtml(item.options[item.correct])}»</div>
+          `;
+        }
+
+        document.getElementById('quiz-next-btn').disabled = false;
+      }
+
+      function advance() {
+        if (!answered) return;
+        if (idx + 1 < items.length) {
+          idx += 1;
+          answered = false;
+          draw();
+        } else {
+          setKeyboardHandler(null);
+          state.completedModules[moduleId] = true;
+          saveState();
+          renderCompletionScreen({
+            title,
+            score,
+            total: items.length,
+            earnedXp: sessionXp,
+            onRestart: () => {
+              idx = 0;
+              score = 0;
+              answered = false;
+              sessionXp = 0;
+              appRoot.innerHTML = '';
+              appRoot.appendChild(wrap);
+              bindKeys();
+              draw();
+            }
+          });
+        }
+      }
+
+      function bindKeys() {
+        setKeyboardHandler((e) => {
+          if (['1', '2', '3', '4'].includes(e.key)) {
+            selectChoice(Number(e.key) - 1);
+          } else if (e.key === 'Enter' && answered) {
+            e.preventDefault();
+            advance();
+          }
+        });
+      }
+
+      bindKeys();
+
+      function draw() {
+        const item = items[idx];
+        const progress = Math.round(((idx + (answered ? 1 : 0)) / items.length) * 100);
+
+        wrap.innerHTML = `
+          <div class="bg-white border border-[#E7E3D7] rounded-[22px] p-5 sm:p-8 shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#212D26]">${title}</h2>
+                ${subtitle ? `<p class="text-xs sm:text-sm text-[#6C736E] mt-0.5">${escapeHtml(subtitle)}</p>` : ''}
+              </div>
+              <span class="text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-xl bg-[#243C2E]/10 text-[#243C2E] shrink-0 self-start sm:self-auto">
+                Завдання ${idx + 1} з ${items.length}
+              </span>
+            </div>
+
+            <div class="w-full h-2 bg-[#EFECE2] rounded-full overflow-hidden mb-6">
+              <div class="h-full bg-gradient-to-r from-[#243C2E] to-[#4B6355] transition-all duration-300" style="width: ${progress}%"></div>
+            </div>
+
+            <div class="mb-6">${renderStimulus(item)}</div>
+
+            <div class="grid grid-cols-1 gap-3">
+              ${item.options.map((opt, oIdx) => {
+                const letter = ['А', 'Б', 'В', 'Г'][oIdx] || String(oIdx + 1);
+                return `
+                  <button
+                    type="button"
+                    data-choice="${oIdx}"
+                    class="choice-btn w-full text-left p-4 rounded-2xl border-2 border-[#E7E3D7] hover:border-[#C9983E] bg-white hover:bg-[#F6F4EC] transition flex items-start gap-3.5 cursor-pointer"
+                  >
+                    <span class="w-7 h-7 rounded-lg bg-[#EFECE2] text-[#212D26] font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">
+                      ${letter}
+                    </span>
+                    <span class="text-sm sm:text-base font-medium text-[#212D26] leading-snug">${escapeHtml(opt)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div id="quiz-feedback" class="hidden mt-5 p-4 sm:p-5 rounded-2xl border"></div>
+
+            <div class="mt-6 pt-4 border-t border-[#EFECE2] flex items-center justify-between gap-3">
+              <span class="text-xs sm:text-sm font-semibold text-[#6C736E]">
+                Результат: <strong class="text-[#212D26]">${score}</strong> / ${items.length}
+              </span>
+              <button
+                id="quiz-next-btn"
+                type="button"
+                disabled
+                class="px-5 py-3 rounded-xl text-sm font-bold text-white bg-[#243C2E] disabled:bg-[#CFCABB] disabled:cursor-not-allowed hover:bg-[#4B6355] transition cursor-pointer"
+              >
+                ${idx + 1 === items.length ? 'Завершити модуль →' : 'Далі →'}
+              </button>
+            </div>
+          </div>
+        `;
+
+        wrap.querySelectorAll('.choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => selectChoice(Number(btn.getAttribute('data-choice'))));
+        });
+
+        document.getElementById('quiz-next-btn').addEventListener('click', advance);
+      }
+
+      draw();
+    }
+
+    // --- КУЛЬТУРА ТА ПАМ'ЯТКИ НМТ: ВІЗУАЛЬНИЙ ТЕСТ + ГАЛЕРЕЯ ---
+    function renderCultureModule() {
+      let subMode = 'quiz';
+      let idx = 0;
+      let score = 0;
+      let answered = false;
+      let sessionXp = 0;
+      const shuffledTasks = shuffle(CULTURE_QUIZ_DATA).map(mixOptions);
+
+      const wrap = document.createElement('div');
+      appRoot.appendChild(wrap);
+
+      function selectMonChoice(chosen) {
+        if (answered || subMode !== 'quiz') return;
+        const task = shuffledTasks[idx];
+        const mon = MONUMENTS_VISUALS[task.monumentId];
+        if (chosen < 0 || chosen >= task.options.length) return;
+        answered = true;
+        const ok = chosen === task.correct;
+        recordAnswerStreak(ok);
+
+        wrap.querySelectorAll('.mon-choice-btn').forEach((b, bIdx) => {
+          b.disabled = true;
+          b.classList.remove('hover:border-[#C9983E]', 'hover:bg-[#F6F4EC]', 'cursor-pointer');
+          if (bIdx === task.correct) {
+            b.classList.remove('border-[#E7E3D7]', 'bg-white');
+            b.classList.add('border-[#4B6355]', 'bg-[#4B6355]/10');
+          } else if (bIdx === chosen && !ok) {
+            b.classList.remove('border-[#E7E3D7]', 'bg-white');
+            b.classList.add('border-[#7D3B43]', 'bg-[#7D3B43]/10');
+          }
+        });
+
+        const fb = document.getElementById('mon-feedback');
+        fb.classList.remove('hidden');
+        if (ok) {
+          score += 1;
+          const bonus = state.streak >= 3 ? 5 : 0;
+          sessionXp += 20 + bonus;
+          addXp(20, 'Пам’ятку розпізнано');
+          fb.className = 'mt-5 p-4 sm:p-5 rounded-2xl border border-[#4B6355]/35 bg-[#4B6355]/8 text-[#243C2E] animate-fade-up';
+          fb.innerHTML = `
+            <div class="font-extrabold text-sm sm:text-base">✓ Точно! +${20 + bonus} XP • ${escapeHtml(mon.name)}</div>
+          `;
+        } else {
+          fb.className = 'mt-5 p-4 sm:p-5 rounded-2xl border border-[#7D3B43]/35 bg-[#7D3B43]/8 text-[#7D3B43] animate-fade-up';
+          fb.innerHTML = `
+            <div class="font-extrabold text-sm sm:text-base">✕ Правильна відповідь: «${escapeHtml(task.options[task.correct])}»</div>
+          `;
+        }
+
+        document.getElementById('mon-next-btn').disabled = false;
+      }
+
+      function advanceMon() {
+        if (!answered || subMode !== 'quiz') return;
+        if (idx + 1 < shuffledTasks.length) {
+          idx += 1;
+          answered = false;
+          draw();
+        } else {
+          setKeyboardHandler(null);
+          state.completedModules.culture = true;
+          saveState();
+          renderCompletionScreen({
+            title: 'Пам’ятки культури',
+            score,
+            total: shuffledTasks.length,
+            earnedXp: sessionXp,
+            onRestart: () => {
+              idx = 0;
+              score = 0;
+              answered = false;
+              sessionXp = 0;
+              appRoot.innerHTML = '';
+              appRoot.appendChild(wrap);
+              bindMonKeys();
+              draw();
+            }
+          });
+        }
+      }
+
+      function bindMonKeys() {
+        setKeyboardHandler((e) => {
+          if (subMode !== 'quiz') return;
+          if (['1', '2', '3', '4'].includes(e.key)) {
+            selectMonChoice(Number(e.key) - 1);
+          } else if (e.key === 'Enter' && answered) {
+            e.preventDefault();
+            advanceMon();
+          }
+        });
+      }
+
+      bindMonKeys();
+
+      function draw() {
+        const headerTabs = `
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5 pb-4 border-b border-[#EFECE2]">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#212D26]">Пам’ятки культури</h2>
+            </div>
+            <div class="inline-flex rounded-2xl bg-[#F6F4EC] p-1 border border-[#E7E3D7] self-start sm:self-auto">
+              <button
+                type="button"
+                id="tab-culture-quiz"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer ${
+                  subMode === 'quiz' ? 'bg-[#243C2E] text-white shadow-2xs' : 'text-[#6C736E] hover:text-[#212D26]'
+                }"
+              >
+                Тест
+              </button>
+              <button
+                type="button"
+                id="tab-culture-gallery"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer ${
+                  subMode === 'gallery' ? 'bg-[#243C2E] text-white shadow-2xs' : 'text-[#6C736E] hover:text-[#212D26]'
+                }"
+              >
+                Галерея
+              </button>
+            </div>
+          </div>
+        `;
+
+        if (subMode === 'gallery') {
+          const allMons = Object.values(MONUMENTS_VISUALS);
+          wrap.innerHTML = `
+            <div class="bg-white border border-[#E7E3D7] rounded-[22px] p-5 sm:p-8 shadow-xs">
+              ${headerTabs}
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                ${allMons.map((m) => `
+                  <article class="bg-[#F6F4EC] border border-[#E7E3D7] rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                      <div class="p-3 bg-white border-b border-[#E7E3D7] relative group">
+                        <div class="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#F6F4EC]">
+                          <img
+                            src="${m.dataUrl}"
+                            data-mon-img="${m.id}"
+                            alt="${escapeHtml(m.name)}"
+                            referrerpolicy="no-referrer"
+                            onerror="this.onerror=null;this.src='${NO_PHOTO}';"
+                            class="w-full h-full object-contain"
+                          />
+                        </div>
+                        <button
+                          type="button"
+                          data-gallery-zoom="${m.id}"
+                          class="mt-2.5 w-full py-2 px-3 rounded-xl text-xs font-bold bg-[#F6F4EC] hover:bg-[#EFECE2] text-[#212D26] border border-[#E7E3D7] transition cursor-pointer"
+                        >
+                          Збільшити
+                        </button>
+                      </div>
+                      <div class="p-4 sm:p-5">
+                        <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                          <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#243C2E]/10 text-[#243C2E]">
+                            ${escapeHtml(m.date)}
+                          </span>
+                          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#C9983E]/15 text-[#8A6420]">
+                            ${escapeHtml(m.style)}
+                          </span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-[#212D26] leading-snug mb-1.5">
+                          ${escapeHtml(m.name)}
+                        </h3>
+                        <div class="text-xs font-semibold text-[#6C736E] mb-2">${escapeHtml(m.location)}</div>
+                        <p class="text-xs sm:text-sm text-[#212D26]/85 leading-relaxed">
+                          ${escapeHtml(m.nmtNote)}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          `;
+
+          document.getElementById('tab-culture-quiz').addEventListener('click', () => {
+            subMode = 'quiz';
+            draw();
+          });
+          document.getElementById('tab-culture-gallery').addEventListener('click', () => {
+            subMode = 'gallery';
+            draw();
+          });
+          wrap.querySelectorAll('[data-gallery-zoom]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const mon = MONUMENTS_VISUALS[btn.getAttribute('data-gallery-zoom')];
+              if (mon) openZoomModal(mon, true);
+            });
+          });
+          return;
+        }
+
+        const task = shuffledTasks[idx];
+        const mon = MONUMENTS_VISUALS[task.monumentId];
+        const progress = Math.round(((idx + (answered ? 1 : 0)) / shuffledTasks.length) * 100);
+
+        wrap.innerHTML = `
+          <div class="bg-white border border-[#E7E3D7] rounded-[22px] p-5 sm:p-8 shadow-xs">
+            ${headerTabs}
+
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold text-[#6C736E]">+20 XP</span>
+              <span class="text-xs sm:text-sm font-extrabold px-3 py-1 rounded-xl bg-[#4B6355]/12 text-[#243C2E] shrink-0">
+                Тест ${idx + 1} з ${shuffledTasks.length}
+              </span>
+            </div>
+
+            <div class="w-full h-2 bg-[#EFECE2] rounded-full overflow-hidden mb-6">
+              <div class="h-full bg-gradient-to-r from-[#243C2E] to-[#4B6355] transition-all duration-300" style="width: ${progress}%"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-6 bg-[#F6F4EC] border border-[#E7E3D7] rounded-2xl p-3.5">
+                <div class="aspect-[4/3] w-full rounded-xl overflow-hidden bg-white border border-[#E7E3D7]">
+                  <img
+                    src="${mon.dataUrl}"
+                    data-mon-img="${mon.id}"
+                    alt="Обов’язкова візуальна пам’ятка НМТ"
+                    referrerpolicy="no-referrer"
+                    onerror="this.onerror=null;this.src='${NO_PHOTO}';"
+                    class="w-full h-full object-contain"
+                  />
+                </div>
+                <div class="mt-3 flex items-center justify-between gap-2">
+                  <span></span>
+                  <button
+                    id="open-zoom-btn"
+                    type="button"
+                    class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white hover:bg-[#EFECE2] text-[#212D26] border border-[#E7E3D7] transition cursor-pointer"
+                  >
+                    Збільшити
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6">
+                <p class="text-base sm:text-lg font-extrabold text-[#212D26] mb-4 leading-snug">
+                  ${escapeHtml(task.prompt)}
+                </p>
+
+                <div class="grid grid-cols-1 gap-3">
+                  ${task.options.map((opt, oIdx) => {
+                    const letter = ['А', 'Б', 'В', 'Г'][oIdx];
+                    return `
+                      <button
+                        type="button"
+                        data-mon-choice="${oIdx}"
+                        class="mon-choice-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-[#E7E3D7] hover:border-[#C9983E] bg-white hover:bg-[#F6F4EC] transition flex items-start gap-3 cursor-pointer"
+                      >
+                        <span class="w-7 h-7 rounded-lg bg-[#EFECE2] text-[#212D26] font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">
+                          ${letter}
+                        </span>
+                        <span class="text-sm sm:text-base font-medium text-[#212D26] leading-snug">${escapeHtml(opt)}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div id="mon-feedback" class="hidden mt-5 p-4 sm:p-5 rounded-2xl border"></div>
+
+            <div class="mt-6 pt-4 border-t border-[#EFECE2] flex items-center justify-between gap-3">
+              <span class="text-xs sm:text-sm font-semibold text-[#6C736E]">
+                Правильно розпізнано: <strong class="text-[#212D26]">${score}</strong> / ${shuffledTasks.length}
+              </span>
+              <button
+                id="mon-next-btn"
+                type="button"
+                disabled
+                class="px-5 py-3 rounded-xl text-sm font-bold text-white bg-[#243C2E] disabled:bg-[#CFCABB] disabled:cursor-not-allowed hover:bg-[#4B6355] transition cursor-pointer"
+              >
+                ${idx + 1 === shuffledTasks.length ? 'Завершити модуль →' : 'Наступна пам’ятка →'}
+              </button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('tab-culture-quiz').addEventListener('click', () => {
+          subMode = 'quiz';
+          draw();
+        });
+        document.getElementById('tab-culture-gallery').addEventListener('click', () => {
+          subMode = 'gallery';
+          draw();
+        });
+
+        document.getElementById('open-zoom-btn').addEventListener('click', () => {
+          openZoomModal(mon, answered);
+        });
+
+        wrap.querySelectorAll('.mon-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => selectMonChoice(Number(btn.getAttribute('data-mon-choice'))));
+        });
+
+        document.getElementById('mon-next-btn').addEventListener('click', advanceMon);
+      }
+
+      draw();
+    }
+
+    // --- ЛОГІКА МОДАЛЬНОГО ВІКНА ЗУМУ ПАМ'ЯТКИ ---
+    let zoomScale = 1;
+    const zoomModal = document.getElementById('zoom-modal');
+    const zoomMediaContainer = document.getElementById('zoom-media-container');
+    const zoomToggleBtn = document.getElementById('zoom-toggle-btn');
+
+    function updateZoomScale() {
+      zoomMediaContainer.style.transform = `scale(${zoomScale})`;
+      zoomToggleBtn.textContent = `Масштаб ${Math.round(zoomScale * 100)}%`;
+    }
+
+    function openZoomModal(mon, revealTitle) {
+      zoomScale = 1;
+      updateZoomScale();
+      document.getElementById('zoom-modal-tag').textContent = revealTitle ? mon.style : 'Огляд пам’ятки';
+      document.getElementById('zoom-modal-title').textContent = revealTitle ? mon.name : 'Розглянь деталі';
+      zoomMediaContainer.innerHTML = `
+        <img
+          src="${mon.dataUrl}"
+          data-mon-img="${mon.id}"
+          alt="Детальний огляд пам’ятки культури"
+          referrerpolicy="no-referrer"
+          onerror="this.onerror=null;this.src='${NO_PHOTO}';"
+          class="w-full h-auto rounded-xl shadow-sm block"
+        />
+      `;
+      document.getElementById('zoom-modal-hint').textContent = '';
+
+      zoomModal.classList.remove('hidden');
+      zoomModal.classList.add('flex');
+    }
+
+    function closeZoomModal() {
+      zoomModal.classList.add('hidden');
+      zoomModal.classList.remove('flex');
+    }
+
+    zoomToggleBtn.addEventListener('click', () => {
+      zoomScale = zoomScale === 1 ? 1.45 : zoomScale === 1.45 ? 1.85 : 1;
+      updateZoomScale();
+    });
+
+    document.getElementById('close-zoom-modal').addEventListener('click', closeZoomModal);
+    zoomModal.addEventListener('click', (e) => {
+      if (e.target === zoomModal) closeZoomModal();
+    });
+
+    // --- ХРОНОЛОГІЯ (5 РАУНДІВ • +30 XP ЗА РАУНД) ---
+    function renderChronoBattle() {
+      let roundIdx = 0;
+      let orderList = [];
+      let checked = false;
+      let wonRounds = 0;
+
+      function setupRound() {
+        checked = false;
+        const base = CHRONO_ROUNDS[roundIdx].events;
+        let mixed = shuffle(base);
+        const alreadySorted = mixed.every((ev, i, a) => i === 0 || a[i - 1].order <= ev.order);
+        if (alreadySorted) mixed = [...mixed].reverse();
+        orderList = mixed;
+        drawRound();
+      }
+
+      function swapItems(idx, dir) {
+        if (checked) return;
+        const target = idx + dir;
+        if (target < 0 || target >= orderList.length) return;
+        [orderList[idx], orderList[target]] = [orderList[target], orderList[idx]];
+        drawRound();
+      }
+
+      function drawRound() {
+        const round = CHRONO_ROUNDS[roundIdx];
+        const correctSorted = [...round.events].sort((a, b) => a.order - b.order);
+
+        appRoot.innerHTML = `
+          <div class="bg-white border border-[#E7E3D7] rounded-[22px] p-5 sm:p-8 shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#212D26]">Хронологія</h2>
+              </div>
+              <span class="text-xs font-extrabold px-3.5 py-1.5 rounded-xl bg-[#6D28D9]/12 text-[#5B21B6] shrink-0 self-start sm:self-auto">
+                ${escapeHtml(round.title)} (${roundIdx + 1}/${CHRONO_ROUNDS.length})
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              ${orderList.map((ev, i) => {
+                let cardStyle = 'border-[#E7E3D7] bg-[#F6F4EC]';
+                if (checked) {
+                  const ok = ev.id === correctSorted[i].id;
+                  cardStyle = ok
+                    ? 'border-[#4B6355] bg-[#4B6355]/10'
+                    : 'border-[#7D3B43] bg-[#7D3B43]/10';
+                }
+                return `
+                  <div class="border-2 ${cardStyle} rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 transition">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="w-8 h-8 rounded-xl bg-white border border-[#E7E3D7] font-extrabold text-sm text-[#212D26] flex items-center justify-center shrink-0">
+                        ${i + 1}
+                      </span>
+                      <div class="min-w-0">
+                        <div class="text-sm sm:text-base font-bold text-[#212D26] leading-snug">
+                          ${escapeHtml(ev.label)}
+                        </div>
+                        ${checked ? `<div class="text-xs font-extrabold text-[#243C2E] mt-0.5">Дата: ${escapeHtml(ev.year)}</div>` : ''}
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        data-up="${i}"
+                        ${checked || i === 0 ? 'disabled' : ''}
+                        class="w-9 h-9 rounded-xl bg-white hover:bg-[#EFECE2] disabled:opacity-35 border border-[#E7E3D7] font-bold text-[#212D26] flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
+                        title="Вгору"
+                      >
+                        ▲
+                      </button>
+                      <button
+                        type="button"
+                        data-down="${i}"
+                        ${checked || i === orderList.length - 1 ? 'disabled' : ''}
+                        class="w-9 h-9 rounded-xl bg-white hover:bg-[#EFECE2] disabled:opacity-35 border border-[#E7E3D7] font-bold text-[#212D26] flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
+                        title="Вниз"
+                      >
+                        ▼
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div id="chrono-feedback" class="hidden mt-5 p-4 rounded-2xl border"></div>
+
+            <div class="mt-6 pt-4 border-t border-[#EFECE2] flex flex-wrap items-center justify-between gap-3">
+              <button
+                id="chrono-reshuffle"
+                type="button"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#F6F4EC] hover:bg-[#EFECE2] text-[#212D26] border border-[#E7E3D7] transition cursor-pointer"
+              >
+                Перемішати ще раз
+              </button>
+
+              <div>
+                ${!checked ? `
+                  <button
+                    id="chrono-verify"
+                    type="button"
+                    class="px-5 py-3 rounded-xl text-sm font-bold text-white bg-[#6D28D9] hover:bg-[#5B21B6] transition cursor-pointer"
+                  >
+                    Перевірити хронологію
+                  </button>
+                ` : `
+                  <button
+                    id="chrono-advance"
+                    type="button"
+                    class="px-5 py-3 rounded-xl text-sm font-bold text-white bg-[#243C2E] hover:bg-[#4B6355] transition cursor-pointer"
+                  >
+                    ${roundIdx + 1 < CHRONO_ROUNDS.length ? 'Наступний раунд →' : 'Підбити підсумки →'}
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+
+        appRoot.querySelectorAll('[data-up]').forEach((b) => {
+          b.addEventListener('click', () => swapItems(Number(b.getAttribute('data-up')), -1));
+        });
+        appRoot.querySelectorAll('[data-down]').forEach((b) => {
+          b.addEventListener('click', () => swapItems(Number(b.getAttribute('data-down')), 1));
+        });
+        document.getElementById('chrono-reshuffle').addEventListener('click', setupRound);
+
+        const verifyBtn = document.getElementById('chrono-verify');
+        if (verifyBtn) {
+          verifyBtn.addEventListener('click', () => {
+            checked = true;
+            const perfect = orderList.every((ev, i) => ev.id === correctSorted[i].id);
+            recordAnswerStreak(perfect);
+            drawRound();
+
+            const fb = document.getElementById('chrono-feedback');
+            fb.classList.remove('hidden');
+            if (perfect) {
+              wonRounds += 1;
+              addXp(30, 'Бездоганна хронологія');
+              fb.className = 'mt-5 p-4 rounded-2xl border border-[#4B6355]/35 bg-[#4B6355]/10 text-[#243C2E] animate-fade-up';
+              fb.innerHTML = `<div class="font-extrabold text-sm sm:text-base">✓ Бездоганно! Усі 4 події у правильній послідовності. +30 XP!</div>`;
+            } else {
+              fb.className = 'mt-5 p-4 rounded-2xl border border-[#7D3B43]/35 bg-[#7D3B43]/10 text-[#7D3B43] animate-fade-up';
+              fb.innerHTML = `
+                <div class="font-extrabold text-sm sm:text-base mb-1">✕ Є помилка у послідовності. Правильний порядок:</div>
+                <ol class="list-decimal list-inside text-xs sm:text-sm space-y-0.5 text-[#212D26]">
+                  ${correctSorted.map((s) => `<li><strong>${escapeHtml(s.year)}</strong> — ${escapeHtml(s.label)}</li>`).join('')}
+                </ol>
+              `;
+            }
+          });
+        }
+
+        const advBtn = document.getElementById('chrono-advance');
+        if (advBtn) {
+          advBtn.addEventListener('click', () => {
+            if (roundIdx + 1 < CHRONO_ROUNDS.length) {
+              roundIdx += 1;
+              setupRound();
+            } else {
+              state.completedModules.chrono = true;
+              saveState();
+              renderCompletionScreen({
+                title: 'Хронологія',
+                score: wonRounds,
+                total: CHRONO_ROUNDS.length,
+                earnedXp: wonRounds * 30,
+                onRestart: () => {
+                  roundIdx = 0;
+                  wonRounds = 0;
+                  setupRound();
+                }
+              });
+            }
+          });
+        }
+      }
+
+      setupRound();
+    }
+
+    // --- ФЛЕШ-КАРТКИ ПАМ'ЯТІ (21 КАРТКА • +10 XP ЗА НОВУ КАРТКУ) ---
+    function renderFlashcards() {
+      const cats = ['Усі', 'Дати', 'Постаті', 'Культура', 'Терміни'];
+      let activeCat = 'Усі';
+      let cardIndex = 0;
+      let flipped = false;
+
+      function filtered() {
+        return activeCat === 'Усі'
+          ? FLASHCARDS_DATA
+          : FLASHCARDS_DATA.filter((c) => c.cat === activeCat);
+      }
+
+      function draw() {
+        const list = filtered();
+        if (cardIndex >= list.length) cardIndex = 0;
+        const card = list[cardIndex];
+        const learned = state.learnedCards.includes(card.id);
+
+        appRoot.innerHTML = `
+          <div class="bg-white border border-[#E7E3D7] rounded-[22px] p-5 sm:p-8 shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#212D26]">Флеш-картки</h2>
+                <p class="text-xs sm:text-sm text-[#6C736E] mt-0.5">
+                  Натисни на картку, щоб перевернути
+                </p>
+              </div>
+              <span class="text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-xl bg-[#F6F4EC] border border-[#E7E3D7] text-[#212D26] shrink-0 self-start sm:self-auto">
+                Вивчено: <strong class="text-[#4B6355]">${state.learnedCards.length}</strong> / ${FLASHCARDS_DATA.length}
+              </span>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-6">
+              ${cats.map((c) => {
+                const isAct = c === activeCat;
+                return `
+                  <button
+                    type="button"
+                    data-cat="${c}"
+                    class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer ${
+                      isAct
+                        ? 'bg-[#243C2E] text-white shadow-xs'
+                        : 'bg-[#F6F4EC] hover:bg-[#EFECE2] text-[#6C736E] border border-[#E7E3D7]'
+                    }"
+                  >
+                    ${escapeHtml(c)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="perspective-1200 max-w-2xl mx-auto">
+              <div id="fc-box" class="flashcard-inner ${flipped ? 'is-flipped' : ''} cursor-pointer" role="button" tabindex="0">
+                <div class="flashcard-face bg-gradient-to-br from-[#F6F4EC] to-[#F2E9DA] border-2 border-[#E7E3D7] p-6 sm:p-8 flex flex-col justify-between shadow-xs">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-white border border-[#E7E3D7] text-[#8A6420]">
+                      ${escapeHtml(card.cat)}
+                    </span>
+                    ${learned
+                      ? '<span class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#4B6355]/15 text-[#243C2E]">✓ Вивчено</span>'
+                      : '<span></span>'
+                    }
+                  </div>
+                  <div class="my-auto text-center py-6">
+                    <div class="font-editorial text-2xl sm:text-3xl text-[#212D26] leading-snug">
+                      ${escapeHtml(card.front)}
+                    </div>
+                  </div>
+                  <div class="text-center text-xs font-semibold text-[#6C736E]">
+                    Картка ${cardIndex + 1} із ${list.length}
+                  </div>
+                </div>
+
+                <div class="flashcard-face flashcard-back bg-gradient-to-br from-[#243C2E] to-[#4B6355] text-white border-2 border-[#243C2E] p-6 sm:p-8 flex flex-col justify-between shadow-md">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/15 text-white">
+                      ${escapeHtml(card.cat)}
+                    </span>
+                    <span></span>
+                  </div>
+                  <div class="my-auto text-center py-6">
+                    <p class="text-base sm:text-xl font-semibold leading-relaxed">
+                      ${escapeHtml(card.back)}
+                    </p>
+                  </div>
+                  <div class="text-center text-xs text-white/75">
+                    ${escapeHtml(card.front)}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="max-w-2xl mx-auto mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button id="fc-prev-btn" type="button" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-sm font-bold bg-[#F6F4EC] hover:bg-[#EFECE2] text-[#212D26] border border-[#E7E3D7] transition cursor-pointer">
+                  ← Попередня
+                </button>
+                <button id="fc-next-btn" type="button" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-sm font-bold bg-[#F6F4EC] hover:bg-[#EFECE2] text-[#212D26] border border-[#E7E3D7] transition cursor-pointer">
+                  Наступна →
+                </button>
+              </div>
+
+              <button
+                id="fc-learn-btn"
+                type="button"
+                class="px-5 py-2.5 rounded-xl text-sm font-extrabold transition cursor-pointer ${
+                  learned
+                    ? 'bg-[#4B6355]/15 text-[#243C2E] border border-[#4B6355]/30'
+                    : 'bg-[#4B6355] hover:bg-[#243C2E] text-white shadow-xs'
+                }"
+              >
+                ${learned ? '✓ У списку вивчених' : '✓ Позначити вивченою (+10 XP)'}
+              </button>
+            </div>
+          </div>
+        `;
+
+        appRoot.querySelectorAll('[data-cat]').forEach((b) => {
+          b.addEventListener('click', () => {
+            activeCat = b.getAttribute('data-cat');
+            cardIndex = 0;
+            flipped = false;
+            draw();
+          });
+        });
+
+        const fcBox = document.getElementById('fc-box');
+        const flip = () => {
+          flipped = !flipped;
+          fcBox.classList.toggle('is-flipped', flipped);
+        };
+        fcBox.addEventListener('click', flip);
+        fcBox.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            flip();
+          }
+        });
+
+        document.getElementById('fc-prev-btn').addEventListener('click', () => {
+          flipped = false;
+          cardIndex = (cardIndex - 1 + list.length) % list.length;
+          draw();
+        });
+
+        document.getElementById('fc-next-btn').addEventListener('click', () => {
+          flipped = false;
+          cardIndex = (cardIndex + 1) % list.length;
+          draw();
+        });
+
+        document.getElementById('fc-learn-btn').addEventListener('click', () => {
+          if (!state.learnedCards.includes(card.id)) {
+            state.learnedCards.push(card.id);
+            saveState();
+            addXp(10, 'Картку вивчено');
+            if (state.learnedCards.length === FLASHCARDS_DATA.length) {
+              state.completedModules.flashcards = true;
+              saveState();
+            }
+            draw();
+          } else {
+            showToast('Ця картка вже позначена як вивчена', 'info');
+          }
+        });
+      }
+
+      draw();
+    }
+
+    // --- ЕКРАН ЗАВЕРШЕННЯ МОДУЛЯ ---
+    function renderCompletionScreen({ title, score, total, earnedXp, onRestart }) {
+      const pct = Math.round((score / Math.max(1, total)) * 100);
+      let msg = 'Повтори складні питання.';
+      if (pct >= 90) msg = 'Блискучий результат!';
+      else if (pct >= 70) msg = 'Гарний результат!';
+
+      appRoot.innerHTML = `
+        <div class="bg-white border border-[#E7E3D7] rounded-[22px] p-6 sm:p-10 text-center shadow-xs animate-fade-up">
+          <div class="w-16 h-16 rounded-2xl bg-[#4B6355]/15 text-[#243C2E] text-3xl flex items-center justify-center mx-auto mb-4">
+            🏆
+          </div>
+          <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#C9983E]/15 text-[#8A6420]">
+            Модуль завершено
+          </span>
+          <h2 class="font-editorial text-2xl sm:text-3xl text-[#212D26] mt-2">${title}</h2>
+          <p class="text-sm sm:text-base text-[#6C736E] max-w-lg mx-auto mt-2">${escapeHtml(msg)}</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl mx-auto my-7">
+            <div class="bg-[#F6F4EC] border border-[#E7E3D7] rounded-2xl p-4">
+              <div class="text-xs text-[#6C736E] font-semibold">Точність</div>
+              <div class="text-2xl font-extrabold text-[#212D26] mt-0.5">${pct}%</div>
+            </div>
+            <div class="bg-[#F6F4EC] border border-[#E7E3D7] rounded-2xl p-4">
+              <div class="text-xs text-[#6C736E] font-semibold">Результат</div>
+              <div class="text-2xl font-extrabold text-[#4B6355] mt-0.5">${score} / ${total}</div>
+            </div>
+            <div class="bg-[#F6F4EC] border border-[#E7E3D7] rounded-2xl p-4">
+              <div class="text-xs text-[#6C736E] font-semibold">Зароблено за сесію</div>
+              <div class="text-2xl font-extrabold text-[#8A6420] mt-0.5">+${earnedXp} XP</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button id="restart-btn" type="button" class="px-5 py-3 rounded-xl text-sm font-bold text-white bg-[#243C2E] hover:bg-[#4B6355] transition cursor-pointer">
+              ↺ Пройти ще раз
+            </button>
+            <button id="menu-return-btn" type="button" class="px-5 py-3 rounded-xl text-sm font-bold text-[#212D26] bg-[#F6F4EC] hover:bg-[#EFECE2] border border-[#E7E3D7] transition cursor-pointer">
+              ← Повернутися до меню
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('restart-btn').addEventListener('click', onRestart);
+      document.getElementById('menu-return-btn').addEventListener('click', () => goTo('menu'));
+    }
+
+    // --- ГЛОБАЛЬНІ ОБРОБНИКИ ХЕДЕРА ---
+    document.getElementById('back-menu-btn').addEventListener('click', () => goTo('menu'));
+
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('reset-xp-btn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+    document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+    document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+      state = { xp: 0, streak: 0, bestStreak: 0, completedModules: {}, learnedCards: [] };
+      saveState();
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      showToast('Прогрес та XP скинуто', 'info');
+      renderApp();
+    });
+    resetModal.addEventListener('click', (e) => {
+      if (e.target === resetModal) {
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+    });
+  </script>
+</body>
+</html>
